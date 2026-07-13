@@ -17,7 +17,7 @@ export class CommonPage {
             await this.page.getByRole('link', { name: childMenu }).waitFor({ state: 'visible', timeout: 60000 })
             await this.page.getByRole('link', { name: childMenu }).click()
         }
-        await this.page.waitForLoadState('domcontentloaded')
+         await this.page.waitForLoadState('domcontentloaded')
     }
     
 
