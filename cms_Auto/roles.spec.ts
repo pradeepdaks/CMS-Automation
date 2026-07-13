@@ -34,4 +34,9 @@ test.describe('Roles Page Tests', () => {
 
     })
 
+    test('TC-016 verify Role should be deleted after confirmation', async() => {
+        await rolesPage.navigateViaDashboard('Administrator', 'Roles')
+        await rolesPage.verifyroleDeleted()
+    })
+
 })
