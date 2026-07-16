@@ -9,7 +9,7 @@ test.describe('Users Page Tests', () => {
         userPage = new UsersPage(pageWithLogin)
     })
 
-    test('TC-005 Verify validation when required fields are empty', async () => {
+    test(' @regression TC-005 Verify validation when required fields are empty', async () => {
         await userPage.navigateViaDashboard('Administrator', 'Users')
         await userPage.verifyUserPage()
     })

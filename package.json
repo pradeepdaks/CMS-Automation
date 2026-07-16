@@ -4,9 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "ui-mode" : "npx playwright test --ui",
-    "headed" : "npx playwright test --headed",
-    "headless" : "npx playwright test --headless"
+    "ui-mode": "npx playwright test --ui",
+    "headed": "npx playwright test --headed",
+    "headless": "npx playwright test --headless"
   },
   "keywords": [],
   "author": "",
@@ -15,5 +15,8 @@
   "devDependencies": {
     "@playwright/test": "^1.61.1",
     "@types/node": "^26.1.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
   }
 }
