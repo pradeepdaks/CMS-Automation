@@ -22,12 +22,10 @@ export class RolesPage extends CommonPage{
      
     async verifyAddApplication() {
 
-        await this.page.getByRole('heading', { name: 'Roles' }).waitFor({state: 'visible', timeout: 60000})
+        //await this.page.getByRole('heading', { name: 'Roles' }).
         await expect(this.page.getByRole('heading', { name: 'Roles' })).toBeVisible()
         await this.page.getByRole('button', { name: 'add_circle_outline Add' }).click()
-        await this.page.getByText('Add Application Role').waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByText('Add Application Role', { exact: true })).toBeVisible()
-       
         await expect(this.inputBox).toBeVisible()
         await expect(this.saveBtn).toBeVisible()
         await expect(this.cancelBtn).toBeVisible()
@@ -54,10 +52,8 @@ export class RolesPage extends CommonPage{
 
     async verifyduplicateRoleError() {
         await super.navigateViaDashboard('Administrator', 'Roles')
-        await this.page.getByRole('heading', { name: 'Roles' }).waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByRole('heading', { name: 'Roles' })).toBeVisible()
         await this.page.getByRole('button', { name: 'add_circle_outline Add' }).click()
-        await this.page.getByText('Add Application Role').waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByText('Add Application Role', { exact: true })).toBeVisible()
         await expect(this.inputBox).toBeVisible()
         await this.inputBox.fill("Test_159159")
@@ -70,7 +66,6 @@ export class RolesPage extends CommonPage{
 
     async verifyRolespage(){
         await super.navigateViaDashboard('Administrator', 'Roles')
-        await this.page.getByRole('heading', { name: 'Roles' }).waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByRole('heading', { name: 'Roles' })).toBeVisible()
         await this.page.waitForTimeout(30000)
         await this.page.evaluate(() => {window.scrollBy(0, 900)})
@@ -86,29 +81,20 @@ export class RolesPage extends CommonPage{
 
     async verifyroleDeleted(){
         await super.navigateViaDashboard('Administrator', 'Roles')
-        await this.page.getByRole('heading', { name: 'Roles' }).waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByRole('heading', { name: 'Roles' })).toBeVisible()
-        await this.page.waitForTimeout(30000)
         await this.page.locator('.rzi.rz-grid-filter-icon').click()
-        await this.page.waitForTimeout(10000)
         await this.page.getByRole('textbox').nth(3).fill('roleName')
         await this.page.getByRole('button', { name: 'Apply' }).click()
-        await this.page.waitForTimeout(30000)
         await expect(this.page.getByText('roleName')).toBeVisible()
         await this.page.getByRole('button', { name: 'close' }).click()
-        await this.page.waitForTimeout(10000)
         await this.page.getByRole('button', { name: 'Delete' }).click()
 
      // creating same role for again to delete
-        await this.page.getByRole('heading', { name: 'Roles' }).waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByRole('heading', { name: 'Roles' })).toBeVisible()
         await this.page.getByRole('button', { name: 'add_circle_outline Add' }).click()
-        await this.page.getByText('Add Application Role').waitFor({state: 'visible', timeout: 60000})
         await expect(this.page.getByText('Add Application Role', { exact: true })).toBeVisible()
-        await this.inputBox.fill('roleName')
-        await this.saveBtn.click()
-        await this.page.waitForTimeout(30000)
-
+        await this.page.inputBox.fill('roleName')
+        await this.page.saveBtn.click()
         
     }
 
